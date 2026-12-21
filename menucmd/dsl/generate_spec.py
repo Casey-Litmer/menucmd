@@ -1,7 +1,7 @@
 import os
 import sys
 
-
+#==================================================================================
 def generate_spec(cwd: str, mcmd_file: str, imports: list | dict):
     """Generates a PyInstaller .spec file configured for the current project."""
     entry_script = os.path.abspath(sys.argv[0])

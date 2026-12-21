@@ -10,8 +10,8 @@ from menucmd.tests.testing_utils import *
 from menucmd.builtins import *
 from menucmd.cfgutil import *
 
-Menu.set_global_colors(colors = MenuColors(key='\x1b[94m\x1b[1m', dash=None, message=None, name=None, empty_message='\x1b[31m\x1b[5m', invalid_key=None))
-Menu.set_global_colors(exit_colors = ItemColors(key='\x1b[31m', dash=None, message=None))
+Menu.set_global_colors(colors = MenuColors(key = C.LIGHT_BLUE + C.BOLD, empty_message = C.RED + C.BLINK))
+Menu.set_global_colors(exit_colors = ItemColors(key = C.RED))
 
 main_menu = Menu(
     name = "Hub",

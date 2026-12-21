@@ -924,7 +924,7 @@ When using `build_menus` in a production environment or when distributing as an 
 menus = build_menus(
     "menus.mcmd", 
     compile_to_py = True,      # default False
-    generate_spec_file = True, # default True
+    generate_spec_file = True, # default False
     imports={
         "my_utils": ["func_a", "func_b"],
         "menucmd.builtins": ["*"]

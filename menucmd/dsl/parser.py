@@ -9,12 +9,11 @@ from .dict_to_objs import dict_to_objs
 from .dict_to_py import dict_to_py
 
 #==================================================================================
-
 def build_menus(
         file: str, 
         imports: list[str] | dict[str, list[str]] = [],
         compile_to_py = False,
-        generate_spec_file = True
+        generate_spec_file = False
     ) -> MenuDict:
     """Convert .mcmd file to attributable dict of menus"""
 

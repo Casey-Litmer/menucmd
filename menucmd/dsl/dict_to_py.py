@@ -1,7 +1,7 @@
 from macrolibs.typemacros import dict_intersect
 from .utils import *
 
-
+#==================================================================================
 # CONSTANTS
 MENU_ATTRS = {
     "name": '',
@@ -32,7 +32,6 @@ DEFAULT_CONSTANTS = {
 }
 
 #==================================================================================
-
 def dict_to_py(struct_: dict, imports_: list[str] | dict[str, list[str]]) -> str:
     """
     Converts a dictionary structure of the dsl to a python script string.
@@ -54,21 +53,20 @@ def dict_to_py(struct_: dict, imports_: list[str] | dict[str, list[str]]) -> str
     return py_text
 
 #==================================================================================
-
 def _set_default_imports() -> str:
     """
     Returns the default imports for the compiled python script.
     """
     return ''.join([f"from {m} import {", ".join(i)}\n" for m, i in DEFAULT_IMPORTS.items()])
 
-
+#==================================================================================
 def _set_constants() -> str:
     """
     Returns the default constants for the compiled python script.
     """
     return ''.join([f"{k} = {v}\n" for k, v in DEFAULT_CONSTANTS.items()])
 
-
+#==================================================================================
 def _set_imports(imports: list[str] | dict[str, list[str]]) -> str:
     """
     Returns the imports for the compiled python script.
@@ -78,19 +76,19 @@ def _set_imports(imports: list[str] | dict[str, list[str]]) -> str:
     else:
         return ''.join([f"from {m} import {", ".join(i)}\n" for m, i in imports.items()])
 
-
+#==================================================================================
 def _set_default_colors(struct_: dict) -> str:
     """
     Returns the global color settings for the compiled python script.
     """
     colors_str = ""
     if global_colors := struct_.get("Colors"):
-        colors_str += f"Menu.set_global_colors(colors = {convert_colors(global_colors, 'Menu', globals())})\n"
+        colors_str += f"Menu.set_global_colors(colors = {convert_colors(global_colors, 'Menu')})\n"
     if global_exit_colors := struct_.get("ExitColors"):
-        colors_str += f"Menu.set_global_colors(exit_colors = {convert_colors(global_exit_colors, 'ExitColors', globals())})\n"
+        colors_str += f"Menu.set_global_colors(exit_colors = {convert_colors(global_exit_colors, 'ExitColors')})\n"
     return colors_str
 
-
+#==================================================================================
 def _set_menus(struct_: dict) -> tuple[str, str]:
     """
     Constructs the Menu() initializations and menu.append() calls for the items.
@@ -131,7 +129,7 @@ def _set_menus(struct_: dict) -> tuple[str, str]:
 
     return menus, items
 
-
+#==================================================================================
 def _set_colors(colors_: dict | str, color_type: str, indent: int = 4) -> str:
     """
     Constructs a Color object string with specified indentation.
@@ -146,7 +144,7 @@ def _set_colors(colors_: dict | str, color_type: str, indent: int = 4) -> str:
         colors += " " * (indent + 0) + ")"
         return colors
 
-
+#==================================================================================
 def _set_items(items_: list, menu_id: str) -> str:
     """
     Constructs the menu.append() call string for a list of items.

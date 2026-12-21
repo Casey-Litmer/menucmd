@@ -1,5 +1,6 @@
 from ..src.menucmd import Menu
 
+#==================================================================================
 #Output type
 class MenuDict(dict):
     """

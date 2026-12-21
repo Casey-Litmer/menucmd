@@ -1,7 +1,6 @@
 import re
 
-
-
+#==================================================================================
 def lines_to_dict(lines: list[str]) -> dict:
     """
     Generic recursive descent parser for DSL format.
@@ -48,7 +47,7 @@ def lines_to_dict(lines: list[str]) -> dict:
     result, _ = _parse_block(lines, 0, 0)
     return result
 
-
+#==================================================================================
 def _parse_block(lines: list[str], start_idx: int, expected_indent: int, last_block_name: str = '_Top') -> tuple[dict, int]:
     """
     Recursively parse all lines at a given indent level.
@@ -145,7 +144,7 @@ def _parse_block(lines: list[str], start_idx: int, expected_indent: int, last_bl
 
     return block, n
 
-
+#==================================================================================
 def check_quotes(key: str, val: str, block_name: str):
     """Enforce quotes for string values."""
 
@@ -162,7 +161,7 @@ def check_quotes(key: str, val: str, block_name: str):
                 f'Try "{val}"'
             )
 
-
+#==================================================================================
 def _parse_kv_line(line: str, block_name: str) -> tuple[str, str]:
     """
     Parse a key:value line.
@@ -183,7 +182,7 @@ def _parse_kv_line(line: str, block_name: str) -> tuple[str, str]:
     
     return key, value
 
-
+#==================================================================================
 def _get_indent(line: str) -> int:
     """
     Get indentation level.

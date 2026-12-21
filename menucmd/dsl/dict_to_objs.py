@@ -38,9 +38,9 @@ def dict_to_objs(struct_: dict) -> MenuDict:
     
     # Set Global Colors
     if global_colors := struct_.get("Colors"):
-        Menu.set_global_colors(colors=convert_colors(global_colors, "Menu", globals())) #type: ignore
+        Menu.set_global_colors(colors=eval(convert_colors(global_colors, "Menu"), globals())) 
     if global_colors := struct_.get("ExitColors"):
-        Menu.set_global_colors(exit_colors=convert_colors(global_colors, "ExitColors", globals()))
+        Menu.set_global_colors(exit_colors=eval(convert_colors(global_colors, "ExitColors"), globals()))
 
     # Initlialize all menus with only static attributes to a dict indexed by 'ID'
     for menu in struct_["Menu"]:
@@ -112,7 +112,7 @@ def _append_menu_items(menu: Menu, items: list[dict]):
                 funcs.append(_eval_funcargs(funcargs))
 
             #funcs = [parse_funcargs(funcargs) for funcargs in item['func']] if item.get('func') else []
-            colors = convert_colors(item['Colors'], "Item", globals()) if item.get('Colors') else None  
+            colors = eval(convert_colors(item['Colors'], "Item"), globals()) if item.get('Colors') else None  
 
             _item = Item(
                 key=eval(item["key"]), message=eval(item["message"]), 

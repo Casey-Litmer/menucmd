@@ -11,6 +11,7 @@ self = Menu.self
 B = Bind
 C = Colors
 
+#==================================================================================
 def evaluate_static_attr_types(static_attrs: dict, globals: dict):
     """Converts Non-String types to literals"""
     for key, val in static_attrs.items():
@@ -19,36 +20,36 @@ def evaluate_static_attr_types(static_attrs: dict, globals: dict):
 
     if static_attrs.get('Colors'):
         # Rename key for menu args
-        static_attrs['colors'] = convert_colors(static_attrs['Colors'], "Menu", globals)
+        static_attrs['colors'] = eval(convert_colors(static_attrs['Colors'], "Menu"), globals)
         del static_attrs['Colors']
 
     if static_attrs.get('ExitColors'):
         # Rename key for menu args
-        static_attrs['exit_colors'] = convert_colors(static_attrs['ExitColors'], "ExitColors", globals)
+        static_attrs['exit_colors'] = eval(convert_colors(static_attrs['ExitColors'], "ExitColors"), globals)
         del static_attrs['ExitColors']
 
-
-def convert_colors(colors: dict | str, block: str, globals: dict) -> MenuColors | ItemColors:
-    """Evaluates ANSI color schemes"""
-    scheme = {'Menu': MenuColors, 'Item': ItemColors, 'ExitColors': ItemColors}[block]
+#==================================================================================
+def convert_colors(colors: dict | str, block: str) -> str:
+    """Constructs ANSI color scheme strings to be evaluated."""
+    scheme = {'Menu': 'MenuColors', 'Item': 'ItemColors', 'ExitColors': 'ItemColors'}[block]
     if isinstance(colors, str):
-        return eval(colors, globals)
+        return colors
     else:
-        return scheme(**dict([k, eval(v, globals)] for k, v in colors.items()))
+        return f"{scheme}({", ".join([f"{k} = {v}" for k, v in colors.items()])})"
 
-
+#==================================================================================
 def retrieve_globals(target_globals):
     """Adds globals from where the .mcmd file is loaded."""
     caller_globals = inspect.stack()[3].frame.f_globals
     target_globals.update(caller_globals)
 
-
+#==================================================================================
 def cannonize_menu_ids(menus: MenuDict, target_globals):
     """Adds menu to global scope"""
     for menu_id, menu in menus.items():
         target_globals[menu_id] = menu
 
-
+#==================================================================================
 def parse_funcargs(funcargs: str) -> tuple[str, str]:
     """"func(arg1, arg2,...)" -> (func, (arg1, arg2,))"""
     # Extract function.  Works with (lambda:(...))
