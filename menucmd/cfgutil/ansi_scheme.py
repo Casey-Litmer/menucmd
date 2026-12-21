@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
-
+#==================================================================================
 @dataclass
 class ConfigColors:
     settings_color: Optional[str] = None

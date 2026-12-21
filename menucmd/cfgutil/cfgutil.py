@@ -11,8 +11,6 @@ from .ansi_scheme import ConfigColors
 #==================================================================================
 # Config Utils
 #==================================================================================
-
-
 class MenuConfig:
     def __init__(self, 
                  config_path: str,
@@ -26,7 +24,6 @@ class MenuConfig:
     #==================================================================================
     # Config Load / Save
     #==================================================================================
-
     def get_config(self, callback = None):
         """
         Returns a wrapper function that retrieves the config from the 
@@ -41,7 +38,7 @@ class MenuConfig:
             return config
         return wrapper
 
-
+    #==================================================================================
     def save_config(self, config: BaseData, callback: Callable | None = None):
         """Saves config to json file."""
         json = asdict(callback(config) if callback is not None else config)
@@ -50,7 +47,6 @@ class MenuConfig:
     #==================================================================================
     # Settings
     #==================================================================================
-    
     def open_settings_menu(self, 
                       config: BaseData,
                       name = "Settings", 
@@ -104,7 +100,7 @@ class MenuConfig:
 
         return menu(config)
     
-
+    #==================================================================================
     def settings_item(self, 
                       menu_name = "Settings",
                       key = "$",
@@ -137,12 +133,12 @@ class MenuConfig:
             ],
         )
     
-
+    #==================================================================================
     def _show_settings(self, exclude_from_list: list[str]):
         def wrapper (config: BaseData) -> BaseData:
             """Takes config struct, prints directories and returns struct."""
             c_settings = self._merge_colors().settings_color
-            print('\n')
+            print("")
 
             if isinstance(config, HistoryData) and "history_length" not in exclude_from_list:
                 print(f"{c_settings}Max History Length:{C.END} {config.history_length}")
@@ -155,11 +151,9 @@ class MenuConfig:
             return config
         return wrapper
     
-
     #==================================================================================
     # Command History
     #==================================================================================
-
     def add_to_history(self, config: HistoryData, command, compare_as = None):
         """Adds a command to the history."""
         # Add to history
@@ -175,12 +169,12 @@ class MenuConfig:
         config.history = list_union([config.history], compare_as=compare_as)
         config.history = config.history[:config.history_length]
 
-
+    #==================================================================================
     def clear_history(self, config: HistoryData):
         """Clears command history in config."""
         config.history = []
 
-
+    #==================================================================================
     def get_history(self, 
                     config: HistoryData, 
                     colors: MenuColors = MenuColors(),
@@ -204,7 +198,7 @@ class MenuConfig:
             **kwargs,
         )
     
-
+    #==================================================================================
     def history_item(self, 
                       callback = None,
                       menu_name = "History",
@@ -245,7 +239,7 @@ class MenuConfig:
             ],
         )
     
-
+    #==================================================================================
     def _change_history_length(self, config: HistoryData):
         """Update config history length."""
         _colors = self._merge_colors()
@@ -262,7 +256,6 @@ class MenuConfig:
     #==================================================================================
     # Directories
     #==================================================================================
-
     def change_directory(self, config: DirectoryData, name: str):
         """
         Update config paths.  
@@ -272,7 +265,7 @@ class MenuConfig:
 
         # Get new dir
         print(f"{_colors.message_color}('cwd' for current directory){C.END}")
-        new_dir = input(f"{_colors.settings_color}New {config.dirs[name][0]}:{C.END} ").strip()
+        new_dir = input(f"{_colors.settings_color}New {name}:{C.END} ").strip()
         
         # Return on empty
         if not new_dir:
@@ -289,8 +282,7 @@ class MenuConfig:
 
     #==================================================================================
     # Util
-    #==================================================================================
-    
+    #==================================================================================   
     def _merge_colors(self):
         """Merge config colors with current menu colors"""
         return ConfigColors(
